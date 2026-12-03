@@ -1,0 +1,766 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream: #f8f1eb;
+  --cream-light: #fffaf6;
+  --champagne: #d8c2a7;
+  --gold: #9a7550;
+  --pink: #e8cbd0;
+  --pink-dark: #986b78;
+  --brown: #49372f;
+  --dark: #352720;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--dark);
+  background-color: var(--cream);
+  background-image: url("invitation-bg.jpg");
+  background-size: 100% auto;
+  background-position: top center;
+  background-repeat: repeat-y;
+}
+
+/* =====================================
+   OPENING GATE
+===================================== */
+
+.opening-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.opening-click-area {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.opening-click-area img {
+  position: absolute;
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.28s ease-in-out;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.opening-click-area img.visible {
+  opacity: 1;
+}
+
+.opening-hint,
+.opening-bottom {
+  position: absolute;
+  z-index: 3;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.opening-hint {
+  top: 25px;
+  color: #9a7550;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+.opening-bottom {
+  bottom: 25px;
+  color: #ffffff;
+}
+
+.opening-screen.finished {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* =====================================
+   MAIN INVITATION
+===================================== */
+
+.invitation {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.invitation.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =====================================
+   ALL PAGES
+===================================== */
+
+.invitation-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 35px 18px 65px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(154, 117, 80, 0.3);
+}
+
+.page-content {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =====================================
+   SHARED TEXT
+===================================== */
+
+.small-heading {
+  color: #49372f;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.names-intro {
+  color: #352720;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
+
+.section-description {
+  max-width: 440px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.7;
+  margin-bottom: 22px;
+  color: #352720;
+}
+
+.section-title {
+  color: var(--gold);
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  font-weight: normal;
+  margin-bottom: 16px;
+}
+
+.page-number {
+  margin-top: 30px;
+  color: var(--pink-dark);
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+/* =====================================
+   PAGE 1: NAMES
+===================================== */
+
+.first-page {
+  padding-top: 35px;
+  padding-bottom: 65px;
+}
+
+.first-page .page-content {
+  max-width: 850px;
+}
+
+.first-page .small-heading {
+  margin-bottom: 20px;
+}
+
+.names {
+  width: 100%;
+  max-width: 520px;
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  margin-bottom: 28px;
+  padding: 55px 55px;
+  background-image: url("names-frame.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.name-person {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.name-person h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(42px, 7vw, 65px);
+  font-weight: normal;
+  color: var(--gold);
+  line-height: 1.3;
+  border: none;
+  border-radius: 0;
+  padding: 5px 10px;
+}
+
+.ampersand {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.side-photo {
+  display: block;
+  width: 150px;
+  height: 175px;
+  object-fit: cover;
+  object-position: center;
+  border: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.groom-photo {
+  transform: rotate(-4deg);
+}
+
+.bride-photo {
+  transform: rotate(4deg);
+}
+
+.main-title {
+  font-family: 'Great Vibes', cursive;
+  color: var(--gold);
+  font-size: clamp(45px, 10vw, 65px);
+  font-weight: normal;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.first-page .section-description {
+  margin-bottom: 0;
+}
+
+/* =====================================
+   PAGE 2: MAIN PHOTO
+===================================== */
+
+.second-page {
+  padding-top: 35px;
+  padding-bottom: 65px;
+}
+
+.second-page .small-heading {
+  margin-bottom: 12px;
+}
+
+.second-page .section-description {
+  margin-bottom: 12px;
+}
+
+/* ENGAGEMENT DATE */
+
+.engagement-date {
+  color: #9a7550;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(27px, 6vw, 36px);
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.4;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* MAIN PHOTO FRAME */
+
+.photo-frame {
+  position: relative;
+  width: min(68%, 230px);
+  aspect-ratio: 0.78;
+  margin: 0 auto 25px;
+  padding: 7px;
+  background: var(--cream-light);
+  border: 3px solid var(--gold);
+  border-radius: 115px 115px 5px 5px;
+  box-shadow: 0 6px 20px rgba(120, 90, 70, 0.18);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-memory-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 105px 105px 2px 2px;
+}
+
+/* =====================================
+   COUNTDOWN
+===================================== */
+
+.countdown-section {
+  width: 100%;
+  margin-top: 0;
+}
+
+.countdown-heading {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+  color: #000000;
+}
+
+.countdown {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.time-box {
+  min-width: 0;
+  padding: 18px 5px;
+  background: rgba(255, 250, 246, 0.94);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* COUNTDOWN NUMBERS */
+
+.time-box span {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(25px, 5vw, 36px);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: var(--gold);
+}
+
+.time-box small {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--brown);
+}
+
+/* =====================================
+   PAGE 3: LOCATION
+===================================== */
+
+.third-page {
+  padding-top: 35px;
+  padding-bottom: 65px;
+}
+
+.third-page .section-description {
+  margin-bottom: 15px;
+}
+
+.hall-details {
+  margin-bottom: 22px;
+  padding: 10px 18px;
+  background: rgba(255, 250, 246, 0.9);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(80, 55, 35, 0.08);
+}
+
+.hall-name {
+  color: #352720;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.hall-time {
+  margin-top: 5px;
+  color: #49372f;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* MAP BOX */
+
+.map-frame {
+  position: relative;
+  display: block;
+  width: min(85%, 340px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 25px;
+  border: 3px solid var(--gold);
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--cream-light);
+  box-shadow: 0 5px 20px rgba(80, 55, 35, 0.15);
+  text-decoration: none;
+}
+
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+.map-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 8px;
+  background: rgba(53, 39, 32, 0.78);
+  color: #ffffff;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.location-button {
+  display: inline-block;
+  padding: 13px 30px;
+  background: var(--gold);
+  color: #ffffff;
+  border: none;
+  border-radius: 25px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.location-button:hover {
+  background: var(--brown);
+}
+
+/* =====================================
+   MUSIC BUTTON
+===================================== */
+
+.music-button {
+  position: fixed;
+  z-index: 1100;
+  bottom: 18px;
+  right: 18px;
+  padding: 11px 17px;
+  border: 1px solid var(--gold);
+  border-radius: 25px;
+  background: rgba(255, 250, 246, 0.97);
+  color: var(--brown);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease;
+}
+
+.music-button.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =====================================
+   SMALL SCREENS
+===================================== */
+
+@media (max-width: 500px) {
+
+  .invitation-page {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .first-page,
+  .second-page,
+  .third-page {
+    padding-top: 30px;
+    padding-bottom: 55px;
+  }
+
+  .names {
+    width: 100%;
+    max-width: 420px;
+    min-height: 410px;
+    gap: 8px;
+    padding: 48px 35px;
+  }
+
+  .name-person {
+    gap: 10px;
+  }
+
+  .name-person h2 {
+    font-size: clamp(38px, 9vw, 48px);
+    padding: 4px 5px;
+  }
+
+  .side-photo {
+    width: 115px;
+    height: 140px;
+  }
+
+  .ampersand {
+    font-size: 35px;
+  }
+
+  .main-title {
+    font-size: clamp(40px, 10vw, 53px);
+  }
+
+  .photo-frame {
+    width: min(68%, 210px);
+    border-radius: 105px 105px 5px 5px;
+  }
+
+  .main-memory-image {
+    border-radius: 96px 96px 2px 2px;
+  }
+
+  .engagement-date {
+    font-size: clamp(26px, 7vw, 32px);
+    margin-bottom: 18px;
+  }
+
+  .countdown {
+    gap: 5px;
+  }
+
+  .time-box {
+    padding: 14px 3px;
+  }
+
+  .time-box span {
+    font-size: clamp(22px, 6vw, 29px);
+  }
+
+  .time-box small {
+    font-size: 11px;
+  }
+
+  .map-frame {
+    width: min(90%, 310px);
+  }
+
+  .hall-name {
+    font-size: 19px;
+  }
+
+  .music-button {
+    bottom: 10px;
+    right: 10px;
+  }
+}
+
+/* =====================================
+   VERY SMALL SCREENS
+===================================== */
+
+@media (max-width: 350px) {
+
+  .names {
+    min-height: 380px;
+    padding: 42px 25px;
+  }
+
+  .name-person {
+    gap: 7px;
+  }
+
+  .name-person h2 {
+    font-size: 34px;
+    padding: 3px 4px;
+  }
+
+  .side-photo {
+    width: 95px;
+    height: 115px;
+  }
+
+  .ampersand {
+    font-size: 30px;
+  }
+
+  .time-box span {
+    font-size: 21px;
+  }
+
+  .time-box small {
+    font-size: 10px;
+  }
+
+  .countdown {
+    gap: 4px;
+  }
+}
+
+/* =====================================
+   LARGE SCREENS
+===================================== */
+
+@media (min-width: 700px) {
+
+  .invitation-page {
+    padding: 35px 30px 65px;
+  }
+
+  .side-photo {
+    width: 160px;
+    height: 190px;
+  }
+
+  .names {
+    min-height: 490px;
+  }
+
+  .photo-frame {
+    width: 230px;
+  }
+
+  .countdown {
+    gap: 15px;
+  }
+
+  .time-box {
+    padding: 23px 10px;
+  }
+
+  .opening-click-area img {
+    width: 75%;
+    height: 85%;
+  }
+}
+
+/* =====================================
+   BLACK TEXT ON PAGE 1
+===================================== */
+
+.first-page .small-heading,
+.first-page .names-intro,
+.first-page .main-title,
+.first-page .section-description {
+  color: #000000;
+}
+
+/* =====================================
+   NAME ENTRANCE ANIMATIONS
+===================================== */
+
+@keyframes groomNameEnter {
+  from {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes brideNameEnter {
+  from {
+    transform: translateX(-100vw);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.invitation.visible .names .groom-person h2 {
+  opacity: 0;
+  animation: groomNameEnter 0.65s cubic-bezier(0.2, 0.8, 0.3, 1) 1.5s both;
+}
+
+.invitation.visible .names .bride-person h2 {
+  opacity: 0;
+  animation: brideNameEnter 0.65s cubic-bezier(0.2, 0.8, 0.3, 1) 1.65s both;
+}

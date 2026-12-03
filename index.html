@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed & Rawan - Our Engagement</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- OPENING GATE -->
+  <div class="opening-screen" id="openingScreen">
+
+    <button
+      type="button"
+      class="opening-click-area"
+      id="openInvitation"
+      aria-label="Click to open the engagement invitation"
+    >
+
+      <img
+        id="openingImage"
+        class="visible"
+        src="01-bow-tied.png"
+        alt="Engagement invitation gate"
+      >
+
+      <img
+        id="nextOpeningImage"
+        src="01-bow-tied.png"
+        alt=""
+      >
+
+    </button>
+
+    <p id="openingHint" class="opening-hint">
+      Click to Open
+    </p>
+
+    <p id="openingBottom" class="opening-bottom">
+      Our Engagement
+    </p>
+
+  </div>
+
+
+  <!-- MUSIC -->
+  <audio id="engagementMusic" loop>
+    <source src="engagement-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicButton" class="music-button">
+    Pause Music
+  </button>
+
+
+  <!-- MAIN INVITATION -->
+  <main class="invitation" id="invitation">
+
+    <!-- PAGE 1: NAMES -->
+    <section class="invitation-page first-page">
+
+      <div class="page-content">
+
+        <p class="small-heading">
+          Together With Our Families
+        </p>
+
+        <p class="names-intro">
+          Two Hearts, One Beautiful Story
+        </p>
+
+        <div class="names">
+
+          <!-- GROOM -->
+          <div class="name-person groom-person">
+
+            <img
+              src="groom.jpg"
+              class="side-photo groom-photo"
+              alt="Mohamed"
+            >
+
+            <h2>Mohamed</h2>
+
+          </div>
+
+          <span class="ampersand">&</span>
+
+          <!-- BRIDE -->
+          <div class="name-person bride-person">
+
+            <h2>Rawan</h2>
+
+            <img
+              src="bride.jpg"
+              class="side-photo bride-photo"
+              alt="Rawan"
+            >
+
+          </div>
+
+        </div>
+
+        <h1 class="main-title">
+          Our Engagement
+        </h1>
+
+        <p class="section-description">
+          A beautiful beginning to our forever.
+        </p>
+
+        <div class="page-number">01</div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PAGE 2: MAIN PHOTO AND COUNTDOWN -->
+    <section class="invitation-page second-page">
+
+      <div class="page-content">
+
+        <p class="small-heading">
+          Two Hearts, One Story
+        </p>
+
+        <p class="section-description">
+          We are happy to invite you to celebrate our engagement.
+        </p>
+
+        <!-- ENGAGEMENT DATE -->
+        <p class="engagement-date">
+          13 / 12 / 2026
+        </p>
+
+        <!-- MAIN PHOTO -->
+        <div class="photo-frame">
+
+          <img
+            src="main-photo.jpg"
+            class="main-memory-image"
+            alt="Mohamed and Rawan"
+          >
+
+        </div>
+
+
+        <!-- COUNTDOWN -->
+        <div class="countdown-section">
+
+          <p class="countdown-heading">
+            Counting Down To Our Special Day
+          </p>
+
+          <div class="countdown" id="countdown">
+
+            <div class="time-box">
+              <span id="days">00</span>
+              <small>Days</small>
+            </div>
+
+            <div class="time-box">
+              <span id="hours">00</span>
+              <small>Hours</small>
+            </div>
+
+            <div class="time-box">
+              <span id="minutes">00</span>
+              <small>Minutes</small>
+            </div>
+
+            <div class="time-box">
+              <span id="seconds">00</span>
+              <small>Seconds</small>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="page-number">02</div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PAGE 3: LOCATION -->
+    <section class="invitation-page third-page">
+
+      <div class="page-content">
+
+        <p class="small-heading">
+          Join Our Celebration
+        </p>
+
+        <h2 class="section-title">
+          Location
+        </h2>
+
+        <p class="section-description">
+          We can't wait to celebrate this special day with you.
+        </p>
+
+        <div class="hall-details" dir="rtl">
+
+          <p class="hall-name">
+            قاعات أفراح دار المهندسين بحلوان
+          </p>
+
+          <p class="hall-time">
+            الساعة 7 مساءً
+          </p>
+
+        </div>
+
+        <!-- CLICKABLE MAP -->
+        <a
+          class="map-frame"
+          href="https://maps.app.goo.gl/G6DvnJUmocA93JEC8?g_st=ac"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open Dar El Mohandeseen Wedding Halls in Google Maps"
+        >
+
+          <iframe
+            src="https://www.google.com/maps?q=%D9%82%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%A3%D9%81%D8%B1%D8%A7%D8%AD%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3%D9%8A%D9%86%20%D8%A8%D8%AD%D9%84%D9%88%D8%A7%D9%86&output=embed"
+            loading="lazy"
+            title="Dar El Mohandeseen Wedding Halls Map">
+          </iframe>
+
+          <span class="map-overlay">
+            Tap to open Google Maps
+          </span>
+
+        </a>
+
+        <a
+          class="location-button"
+          href="https://maps.app.goo.gl/G6DvnJUmocA93JEC8?g_st=ac"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Location
+        </a>
+
+        <div class="page-number">03</div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
