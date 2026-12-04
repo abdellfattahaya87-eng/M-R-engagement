@@ -5,10 +5,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Mohamed & Rawan - Our Engagement</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
@@ -16,56 +18,76 @@
 
 <body>
 
-  <!-- OPENING GATE -->
-  <div class="opening-screen" id="openingScreen">
+  <!-- =====================================
+       OPENING GATE
+  ====================================== -->
+
+  <section class="opening-screen" id="openingScreen">
 
     <button
-      type="button"
       class="opening-click-area"
       id="openInvitation"
-      aria-label="Click to open the engagement invitation"
+      type="button"
+      aria-label="Click to Open"
     >
 
       <img
+        src="01-bow-tied.png"
         id="openingImage"
         class="visible"
-        src="01-bow-tied.png"
         alt="Engagement invitation gate"
       >
 
       <img
+        src=""
         id="nextOpeningImage"
-        src="01-bow-tied.png"
         alt=""
       >
 
     </button>
 
-    <p id="openingHint" class="opening-hint">
+    <div class="opening-hint" id="openingHint">
       Click to Open
-    </p>
+    </div>
 
-    <p id="openingBottom" class="opening-bottom">
+    <div class="opening-bottom" id="openingBottom">
       Our Engagement
-    </p>
+    </div>
 
-  </div>
+  </section>
 
 
-  <!-- MUSIC -->
-  <audio id="engagementMusic" loop>
-    <source src="engagement-song.mp3" type="audio/mpeg">
-  </audio>
+  <!-- =====================================
+       BACKGROUND MUSIC
+  ====================================== -->
 
-  <button id="musicButton" class="music-button">
+  <audio
+    id="engagementMusic"
+    src="engagement-song.mp3"
+    loop
+    preload="auto"
+  ></audio>
+
+  <button
+    class="music-button"
+    id="musicButton"
+    type="button"
+  >
     Pause Music
   </button>
 
 
-  <!-- MAIN INVITATION -->
+  <!-- =====================================
+       MAIN INVITATION
+  ====================================== -->
+
   <main class="invitation" id="invitation">
 
-    <!-- PAGE 1: NAMES -->
+
+    <!-- =====================================
+         PAGE 1: NAMES
+    ====================================== -->
+
     <section class="invitation-page first-page">
 
       <div class="page-content">
@@ -78,24 +100,29 @@
           Two Hearts, One Beautiful Story
         </p>
 
+
+        <!-- NAMES FRAME -->
+
         <div class="names">
 
-          <!-- GROOM -->
           <div class="name-person groom-person">
 
             <img
               src="groom.jpg"
               class="side-photo groom-photo"
-              alt="Mohamed"
+              alt="Groom"
             >
 
             <h2>Mohamed</h2>
 
           </div>
 
-          <span class="ampersand">&</span>
 
-          <!-- BRIDE -->
+          <div class="ampersand">
+            &
+          </div>
+
+
           <div class="name-person bride-person">
 
             <h2>Rawan</h2>
@@ -103,12 +130,13 @@
             <img
               src="bride.jpg"
               class="side-photo bride-photo"
-              alt="Rawan"
+              alt="Bride"
             >
 
           </div>
 
         </div>
+
 
         <h1 class="main-title">
           Our Engagement
@@ -118,32 +146,38 @@
           A beautiful beginning to our forever.
         </p>
 
-        <div class="page-number">01</div>
-
       </div>
 
     </section>
 
 
-    <!-- PAGE 2: MAIN PHOTO AND COUNTDOWN -->
+
+    <!-- =====================================
+         PAGE 2: MAIN PHOTO AND COUNTDOWN
+    ====================================== -->
+
     <section class="invitation-page second-page">
 
       <div class="page-content">
 
         <p class="small-heading">
-          Two Hearts, One Story
+          Save The Date
         </p>
 
         <p class="section-description">
-          We are happy to invite you to celebrate our engagement.
+          We would be delighted to have you celebrate this special day with us.
         </p>
 
-        <!-- ENGAGEMENT DATE -->
-        <p class="engagement-date">
+
+        <!-- DATE -->
+
+        <div class="engagement-date">
           13 / 12 / 2026
-        </p>
+        </div>
 
-        <!-- MAIN PHOTO -->
+
+        <!-- MAIN PHOTO FRAME -->
+
         <div class="photo-frame">
 
           <img
@@ -156,11 +190,12 @@
 
 
         <!-- COUNTDOWN -->
+
         <div class="countdown-section">
 
-          <p class="countdown-heading">
+          <h2 class="countdown-heading">
             Counting Down To Our Special Day
-          </p>
+          </h2>
 
           <div class="countdown" id="countdown">
 
@@ -188,62 +223,67 @@
 
         </div>
 
-        <div class="page-number">02</div>
-
       </div>
 
     </section>
 
 
-    <!-- PAGE 3: LOCATION -->
+
+    <!-- =====================================
+         PAGE 3: LOCATION
+    ====================================== -->
+
     <section class="invitation-page third-page">
 
       <div class="page-content">
 
-        <p class="small-heading">
-          Join Our Celebration
-        </p>
-
         <h2 class="section-title">
-          Location
+          Join Us
         </h2>
 
         <p class="section-description">
-          We can't wait to celebrate this special day with you.
+          We look forward to celebrating with you.
         </p>
 
-        <div class="hall-details" dir="rtl">
+
+        <!-- VENUE AND DATE -->
+
+        <div class="hall-details">
 
           <p class="hall-name">
             قاعات أفراح دار المهندسين بحلوان
           </p>
 
           <p class="hall-time">
-            الساعة 7 مساءً
+            يوم الأحد ١٣ ديسمبر الساعة 7 مساءً
           </p>
 
         </div>
 
-        <!-- CLICKABLE MAP -->
+
+        <!-- GOOGLE MAP -->
+
         <a
           class="map-frame"
           href="https://maps.app.goo.gl/G6DvnJUmocA93JEC8?g_st=ac"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Open Dar El Mohandeseen Wedding Halls in Google Maps"
+          aria-label="Open location in Google Maps"
         >
 
           <iframe
-            src="https://www.google.com/maps?q=%D9%82%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%A3%D9%81%D8%B1%D8%A7%D8%AD%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3%D9%8A%D9%86%20%D8%A8%D8%AD%D9%84%D9%88%D8%A7%D9%86&output=embed"
+            src="https://maps.google.com/maps?q=Dar%20Al%20Mohandeseen%20Helwan%20Egypt&output=embed"
             loading="lazy"
-            title="Dar El Mohandeseen Wedding Halls Map">
-          </iframe>
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Engagement venue location"
+          ></iframe>
 
           <span class="map-overlay">
-            Tap to open Google Maps
+            Open Location
           </span>
 
         </a>
+
 
         <a
           class="location-button"
@@ -254,13 +294,17 @@
           View Location
         </a>
 
-        <div class="page-number">03</div>
-
       </div>
 
     </section>
 
+
   </main>
+
+
+  <!-- =====================================
+       JAVASCRIPT
+  ====================================== -->
 
   <script src="script.js"></script>
 
